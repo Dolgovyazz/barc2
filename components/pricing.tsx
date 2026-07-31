@@ -5,10 +5,9 @@ import { Plus, CocktailGlass, Bottle } from '@/components/decorations'
 
 type PeriodCode = '1m' | '3m' | 'forever'
 
-// Продажи стартуют 07.08.2026. До старта в модалке тарифа вместо кнопки оплаты
-// показывается неактивная плашка «СТАРТ 07.08.2026». На старте поменять на true —
-// вернётся кликабельная кнопка-редирект в бота (@barcodepayments_bot).
-const LAUNCHED: boolean = false
+// Гейт кнопки оплаты в модалке тарифа. true = кликабельная кнопка-редирект в бота
+// (@barcodepayments_bot, с оплатой); false = неактивная плашка «СТАРТ 07.08.2026».
+const LAUNCHED: boolean = true
 
 type Plan = {
   id: 'enthusiast' | 'bartender'
