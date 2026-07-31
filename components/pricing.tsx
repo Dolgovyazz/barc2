@@ -5,6 +5,11 @@ import { Plus, CocktailGlass, Bottle } from '@/components/decorations'
 
 type PeriodCode = '1m' | '3m' | 'forever'
 
+// Продажи стартуют 07.08.2026. До старта в модалке тарифа вместо кнопки оплаты
+// показывается неактивная плашка «СТАРТ 07.08.2026». На старте поменять на true —
+// вернётся кликабельная кнопка-редирект в бота (@barcodepayments_bot).
+const LAUNCHED: boolean = false
+
 type Plan = {
   id: 'enthusiast' | 'bartender'
   title: string
@@ -602,7 +607,19 @@ function PlanModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
             </span>
           </div>
 
-          {agreed ? (
+          {/* До старта продаж (07.08.2026) вместо кнопки оплаты показываем неактивную
+              плашку. НА СТАРТЕ: поставить LAUNCHED = true (см. верх файла) — вернётся
+              кликабельная кнопка-редирект в бота. Ветки ниже сохранены как есть. */}
+          {!LAUNCHED ? (
+            <div
+              role="note"
+              aria-disabled="true"
+              className="btn-cta mt-3 flex w-full cursor-default select-none items-center justify-center px-6 py-[16px] text-[13px]"
+              style={{ pointerEvents: 'none' }}
+            >
+              СТАРТ 07.08.2026
+            </div>
+          ) : agreed ? (
             <a
               href={`${process.env.NEXT_PUBLIC_BOT_URL || 'https://t.me/barcodepayments_bot'}?start=buy_${plan.id}_${selectedPeriod}`}
               target="_blank"
