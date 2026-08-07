@@ -7,7 +7,7 @@ type PeriodCode = '1m' | '3m' | 'forever'
 
 // Гейт кнопки оплаты в модалке тарифа. true = кликабельная кнопка-редирект в бота
 // (@barcodepayments_bot, с оплатой); false = неактивная плашка «СТАРТ 07.08.2026».
-const LAUNCHED: boolean = false
+const LAUNCHED: boolean = true
 
 type Plan = {
   id: 'enthusiast' | 'bartender'
