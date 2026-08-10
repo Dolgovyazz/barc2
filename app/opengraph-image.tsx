@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
-export const alt = 'BARCODE — библиотека барного дела'
+export const alt = 'BARCODE — система барного дела'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -50,7 +50,7 @@ export default async function Image() {
           BARCODE
         </div>
         <div style={{ fontSize: 40, color: '#7a9cc4', marginTop: 24, letterSpacing: 2 }}>
-          библиотека барного дела
+          система барного дела
         </div>
       </div>
     ),

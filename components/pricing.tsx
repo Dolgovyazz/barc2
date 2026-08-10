@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { Plus, CocktailGlass, Bottle } from '@/components/decorations'
 
-type PeriodCode = '1m' | '3m' | 'forever'
+type PeriodCode = '1m' | '3m' | '5m' | 'forever'
 
 // Гейт кнопки оплаты в модалке тарифа. true = кликабельная кнопка-редирект в бота
 // (@barcodepayments_bot, с оплатой); false = неактивная плашка «СТАРТ 07.08.2026».
@@ -39,9 +39,9 @@ const bartender: Plan = {
     'Авторские коктейли',
   ],
   subscriptions: [
-    { code: '1m', label: '1 месяц', price: '599 ₽', oldPrice: '699 ₽' },
-    { code: '3m', label: '3 месяца', price: '1499 ₽', oldPrice: '1599 ₽' },
-    { code: 'forever', label: 'Навсегда', price: '4999 ₽', oldPrice: '5999 ₽' },
+    { code: '1m', label: '1 месяц', price: '599 ₽', oldPrice: '999 ₽' },
+    { code: '3m', label: '3 месяца', price: '1499 ₽', oldPrice: '2499 ₽' },
+    { code: '5m', label: '5 месяцев', price: '2699 ₽', oldPrice: '4499 ₽' },
   ],
 }
 
@@ -203,7 +203,7 @@ const accordionSections = [
   },
   {
     title: 'Живые обновления',
-    content: 'База не статична — контент пополняется каждую неделю новыми материалами, рецептами и темами. Вы так же можете участвовать в развитии библиотеки и предлагать свои идеи.',
+    content: 'База не статична — контент пополняется каждую неделю новыми материалами, рецептами и темами. Вы так же можете участвовать в развитии системы и предлагать свои идеи.',
   },
   {
     title: 'Тесты и шпаргалки',
@@ -463,7 +463,7 @@ function PlanModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
             </h2>
             {plan.id === 'bartender' && (
               <p className="mt-3 max-w-[430px] text-[13px]" style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>
-                Полный доступ ко всей библиотеке.
+                Полный доступ ко всей системе.
               </p>
             )}
           </div>
@@ -523,7 +523,7 @@ function PlanModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
           </p>
           <div className="space-y-3" role="radiogroup" aria-label="Срок подписки">
             {plan.subscriptions.map((s) => {
-              const isBest = s.label === 'Навсегда'
+              const isBest = s.label === '5 месяцев'
               const isSelected = selectedPeriod === s.code
               const isPickable = plan.subscriptions.length > 1
               return (

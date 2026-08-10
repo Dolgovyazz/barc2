@@ -110,7 +110,7 @@ const audienceCards = [
   },
   {
     title: 'Желающим зарабатывать',
-    body: 'Наша библиотека даёт доступ ко всем необходимым знаниям для прохождения собеседования.',
+    body: 'Наша система даёт доступ ко всем необходимым знаниям для прохождения собеседования.',
     bottomGradient: 'linear-gradient(90deg, transparent 0%, #3a5a8a 20%, #a8d4ff 50%, #3a5a8a 80%, transparent 100%)',
     icon: 'dollar3d',
   },
@@ -173,7 +173,7 @@ export default function Page() {
             <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
               <path d="M9 1 C9 1 10 7.5 17 9 C10 10.5 9 17 9 17 C9 17 8 10.5 1 9 C8 7.5 9 1 9 1Z" fill="#8fc0ff" />
             </svg>
-            Онлайн-библиотека барного дела
+            Онлайн-система барного дела
           </span>
 
           {/* BARCODE wordmark with the faint 4-pointed star centred behind it */}
@@ -201,7 +201,7 @@ export default function Page() {
             className="mt-4 max-w-[380px] text-[16px]"
             style={{ color: 'var(--text-muted)' }}
           >
-            Вся барная библиотека теперь в одном Telegram-канале.
+            Все знания о баре теперь в одном Telegram-канале.
           </p>
           <button 
            type="button" 
@@ -236,7 +236,7 @@ export default function Page() {
               className="reveal mb-4 text-center text-[14px]"
               style={{ color: 'var(--text-label)', textTransform: 'lowercase' }}
             >
-              библиотека барного дела › barcode
+              система барного дела › barcode
             </p>
             <h2
               className="reveal mx-auto mb-10 max-w-[700px] text-center text-balance font-bold"
@@ -286,7 +286,7 @@ export default function Page() {
                 <span style={{ color: '#1a6fff', fontWeight: 600 }}>
                   BARCODE
                 </span>
-                {' '}— удобную Telegram-библиотеку для барменов и любителей, где знания собраны в систему.
+                {' '}— удобную Telegram-систему для барменов и любителей, где знания собраны воедино.
               </p>
               <p style={{ marginTop: '16px' }}>
                 Это не курсы за десятки тысяч. Не хаотичные видео на YouTube. Не справочники с сухими терминами. Всё, что нужно, уже есть в одном месте на русском языке, без воды и с доступом 24/7: от истории алкоголя до проверенных рецептов.
