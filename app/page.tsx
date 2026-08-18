@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { Decorations, Plus, CocktailGlass, Bottle } from '@/components/decorations'
 import { GlossyStar } from '@/components/glossy'
 import { Faq } from '@/components/faq'
@@ -8,79 +7,11 @@ import { Pricing } from '@/components/pricing'
 import { Nav } from '@/components/nav'
 import { ScrollReveal } from '@/components/scroll-reveal'
 
-type IBATagProps = {
-  paddingTop: string
-  paddingBottom: string
-  fontSize: string
-  paddingLeft: string
-  paddingRight: string
-}
-
-function IBATagWithTooltip({ paddingTop, paddingBottom, fontSize, paddingLeft, paddingRight }: IBATagProps) {
-  const [showTooltip, setShowTooltip] = useState(false)
-
-  return (
-    <div
-      style={{ position: 'relative' }}
-      onMouseEnter={() => setShowTooltip(true)}
-      onMouseLeave={() => setShowTooltip(false)}
-    >
-      <div
-        className="about-tag-item feature-tag"
-        style={{
-          position: 'relative',
-          overflow: 'hidden',
-          minHeight: '68px',
-          width: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          textAlign: 'center',
-          padding: `${paddingTop} ${paddingRight} ${paddingBottom} ${paddingLeft}`,
-          color: 'var(--text-primary)',
-          borderRadius: '12px',
-          backdropFilter: 'blur(12px) saturate(1.2)',
-          WebkitBackdropFilter: 'blur(12px) saturate(1.2)',
-          fontSize: fontSize,
-          fontWeight: 500,
-        }}
-      >
-        <div style={{ fontSize: fontSize }}>Рецептуры на основе стандартов</div>
-        <span style={{ color: '#1a6fff', fontWeight: 600, display: 'block', whiteSpace: 'nowrap', marginTop: '4px', fontSize: fontSize }}>IBA</span>
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 'calc(100% + 8px)',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          background: '#0a1830',
-          border: '1px solid rgba(26,111,255,0.3)',
-          borderRadius: '8px',
-          padding: '8px 12px',
-          fontSize: '12px',
-          color: 'white',
-          whiteSpace: 'nowrap',
-          zIndex: 10,
-          pointerEvents: 'none',
-          opacity: showTooltip ? 1 : 0,
-          transition: 'opacity 0.2s ease',
-        }}
-      >
-        International Bartenders Association —
-        <br />
-        Международная ассоциация барменов
-      </div>
-    </div>
-  )
-}
-
 const featureTags = [
-  'Проверено на практике',
-  'Новый материал каждую неделю',
-  <>Рецептуры на основе стандартов <span style={{ color: '#1a6fff', fontWeight: 600, display: 'inline', whiteSpace: 'nowrap' }}>IBA</span></>,
-  'Найди ответ за минуту',
+  'Актуальность',
+  'Достоверность',
+  'Эффективность',
+  'Визуал',
 ]
 
 const audienceCards = [
@@ -282,28 +213,45 @@ export default function Page() {
                 <span style={{ color: '#1a6fff', fontWeight: 600 }}>
                   Лина
                 </span>
-                . Я собрала{' '}
+                . Я создала{' '}
                 <span style={{ color: '#1a6fff', fontWeight: 600 }}>
                   BARCODE
                 </span>
-                {' '}— удобную Telegram-систему для барменов и любителей, где знания собраны воедино.
+                {' '}— закрытую Telegram-группу для барменов. Внутри — база знаний с поиском по тегам: более 260 статей на 22+ темы. Каждую неделю выходит 2 новых материала.
               </p>
               <p style={{ marginTop: '16px' }}>
-                Это не курсы за десятки тысяч. Не хаотичные видео на YouTube. Не справочники с сухими терминами. Всё, что нужно, уже есть в одном месте на русском языке, без воды и с доступом 24/7: от истории алкоголя до проверенных рецептов.
+                <span style={{ color: '#1a6fff', fontWeight: 600 }}>Это не курсы</span> за десятки тысяч, не хаотичные видео, не сухие справочники. Всё в одном месте: точные граммовки, алкогольный гид, разбор ошибок — на русском, без воды, 24/7.
               </p>
               <p style={{ marginTop: '16px' }}>
-                У меня нет двадцатилетнего стажа, но есть живой опыт за стойкой, жадное любопытство и уважение к тем, кто учил меня. Я собрала знания из разных источников, дополнила их тем, что проверила на практике, и сложила так, как хотела бы найти сама: полезно, понятно и доступно
+                У меня нет двадцатилетнего стажа, но есть живой опыт за стойкой. Я собрала знания, проверила на практике и сложила так, как хотела бы найти сама: <span style={{ color: '#1a6fff', fontWeight: 600 }}>быстро, понятно, надёжно</span>.
+              </p>
+              <p style={{ marginTop: '16px' }}>
+                <span style={{ color: '#1a6fff', fontWeight: 600 }}>Каждая статья</span> — выжимка из того, что действительно нужно. Никакой теории ради теории. Внизу полный разбор того, что включает в себя тариф.
               </p>
               <p style={{ marginTop: '16px', color: 'var(--text-muted)' }}>
                 <span style={{ color: '#1a6fff', fontWeight: 600 }}>
                   BARCODE
                 </span>
-                {' '}— это основа, на которую можно положиться. Она всегда под рукой, когда нужен быстрый ответ или свежая идея. Подписывайтесь, изучайте, применяйте. <span style={{ color: 'rgb(26, 111, 255)', fontWeight: 600 }}>Я сделала это для вас.</span>
+                {' '}— когда нужен ответ за 5 секунд. <span style={{ color: 'rgb(26, 111, 255)', fontWeight: 600 }}>Оформи подписку и получи полный доступ.</span>
               </p>
             </div>
 
             {/* RIGHT column with tags grid and button */}
-            <div style={{ position: 'relative', zIndex: 1, flex: 1, display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between', gap: '0px' }}>
+            <div style={{ position: 'relative', zIndex: 1, flex: 1, alignSelf: 'stretch', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0px', paddingTop: '28px', paddingBottom: '28px' }}>
+              {/* Section heading above the feature grid */}
+              <h3
+                style={{
+                  fontFamily: '"Montserrat", sans-serif',
+                  fontSize: '32px',
+                  fontWeight: 700,
+                  color: 'var(--text-primary)',
+                  textAlign: 'center',
+                  lineHeight: 1.2,
+                  margin: '0',
+                }}
+              >
+                Почему <span style={{ color: '#1a6fff' }}>Barcode</span>?
+              </h3>
               {/* Feature list — 2x2 grid on desktop, 1 column on mobile */}
               <div className="about-tags-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', width: '100%', flex: '0 0 auto' }}>
                 {featureTags.map((tag, index) => {
@@ -336,9 +284,7 @@ export default function Page() {
                     paddingRight = '12px'
                   }
 
-                  return index === 2 ? (
-                    <IBATagWithTooltip key={index} paddingTop={paddingTop} paddingBottom={paddingBottom} fontSize={fontSize} paddingLeft={paddingLeft} paddingRight={paddingRight} />
-                  ) : (
+                  return (
                     <div
                       key={index}
                       className="about-tag-item feature-tag"
@@ -366,14 +312,11 @@ export default function Page() {
                 })}
               </div>
 
-              {/* Transparent spacer */}
-              <div style={{ height: '24px', background: 'transparent' }} />
-
               <a
-                href="https://t.me/Shakonte"
+                href="https://t.me/barcodecommunity"
                 target="_blank"
                 rel="noopener noreferrer"
-                data-track="contact"
+                data-track="news"
                 className="btn-cta"
                 style={{
                   fontSize: '22px',
@@ -385,7 +328,6 @@ export default function Page() {
                   whiteSpace: 'nowrap',
                   gap: '16px',
                   flex: '0 0 auto',
-                  marginTop: 'auto',
                 }}
               >
                 {/* Two glossy Telegram planes (split from one PNG): the big one on
@@ -424,7 +366,7 @@ export default function Page() {
                     pointerEvents: 'none',
                   }}
                 />
-                Связаться со мной
+                НОВОСТНОЙ КАНАЛ
               </a>
             </div>
             </div>

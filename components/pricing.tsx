@@ -32,10 +32,10 @@ const bartender: Plan = {
   id: 'bartender',
   title: 'Бармен',
   features: [
+    'Еженедельные обновления',
     '100+ классических коктейлей и история',
-    'Тесты и шпаргалки',
     'Полный гид по алкоголю',
-    'Живые обновления',
+    'Тесты и шпаргалки',
     'Авторские коктейли',
   ],
   subscriptions: [
@@ -293,7 +293,7 @@ function AccordionItem({ title, content, isOpen, onToggle }: { title: string; co
             style={{
               padding: '14px 8px 20px',
               color: 'var(--text-muted)',
-              fontSize: '13px',
+              fontSize: '15px',
               lineHeight: 1.7,
               margin: 0,
             }}
@@ -479,7 +479,7 @@ function PlanModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
               <h3
                 style={{
                   fontFamily: '"Montserrat", sans-serif',
-                  fontSize: '18px',
+                  fontSize: '20px',
                   fontWeight: 600,
                   color: 'var(--text-primary)',
                   margin: '0 0 4px',
@@ -488,7 +488,7 @@ function PlanModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
               >
                 Что входит в тариф
               </h3>
-              <p style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '12px', margin: '0 0 14px' }}>
+              <p style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '13px', margin: '0 0 14px' }}>
                 Нажмите на раздел, чтобы узнать подробнее
               </p>
               {accordionSections.map((section, index) => (
