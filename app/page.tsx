@@ -237,7 +237,7 @@ export default function Page() {
             </div>
 
             {/* RIGHT column with tags grid and button */}
-            <div style={{ position: 'relative', zIndex: 1, flex: 1, alignSelf: 'stretch', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0px', paddingTop: '28px', paddingBottom: '28px' }}>
+            <div className="about-right" style={{ position: 'relative', zIndex: 1, flex: 1, alignSelf: 'stretch', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0px', paddingTop: '28px', paddingBottom: '28px' }}>
               {/* Section heading above the feature grid */}
               <h3
                 style={{

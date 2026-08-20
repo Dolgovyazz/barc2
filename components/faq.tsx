@@ -30,7 +30,7 @@ const items = [
 ]
 
 export function Faq() {
-  const [openIndex, setOpenIndex] = useState(0)
+  const [openIndex, setOpenIndex] = useState(-1)
 
   return (
     <section style={{ padding: '48px 20px' }}>

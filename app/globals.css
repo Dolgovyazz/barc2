@@ -447,6 +447,17 @@ nav, button,
     min-height: 68px !important;
   }
 
+  /* On phones the right column stacks naturally: drop the desktop stretch +
+     space-between (a trick to make it match the tall text card) and its 28px
+     top/bottom padding, and use one even gap so heading → tiles → button keep a
+     consistent rhythm and the button never collides with the last tile. */
+  .about-right {
+    justify-content: flex-start !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    gap: 20px !important;
+  }
+
   .for-whom-grid-top {
     grid-template-columns: 1fr !important;
   }
@@ -857,17 +868,19 @@ nav, button,
     top: auto;
     bottom: 74px; /* raised so the plane hovers just above the button's top-left corner
                      (its bottom edge sits a few px above the button's top) */
-    left: -22px;
+    left: -70px; /* tucked deep into the left gutter so it only peeks a sliver behind the
+                    last tile instead of crashing across it (the intro copy grew to 5
+                    paragraphs, so the old -22px now reads as a plane stuck on the tile) */
     right: auto;
   }
   .about-plane--right {
     width: 118px;
     top: auto;
-    bottom: 512px; /* bottom-anchored: the tags+button block below the text card is a
-                      constant ~557px tall, so this keeps the plane in the card's
-                      bottom-right pocket regardless of how the paragraph text reflows.
-                      Lowered from 548 → 512 per client ("чуть пониже"). */
-    right: -12px;
+    bottom: 560px; /* bottom-anchored to the row. The intro copy grew to 5 paragraphs and
+                      a "Почему Barcode?" heading was added below, so the old 512px pushed
+                      this onto the text; raised so it rides the text card's right margin. */
+    right: -68px; /* tucked into the right gutter so it grazes the ragged right margin
+                     instead of covering the "5 секунд" line. */
   }
 
   /* Faint background star behind the wordmark: nudge it DOWN a touch on phones so it
