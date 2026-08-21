@@ -10,7 +10,7 @@ type PeriodCode = '1m' | '3m' | '5m' | 'forever'
 const LAUNCHED: boolean = true
 
 type Plan = {
-  id: 'enthusiast' | 'bartender' | 'test' // 'test' — временный, см. ниже
+  id: 'enthusiast' | 'bartender'
   title: string
   features: string[]
   // Цены здесь — базовые, без скидки. Со скидкой цену присылает бот в ответ
@@ -52,18 +52,6 @@ const bartender: Plan = {
   ],
   acceptsPromo: true,
 }
-
-// ═══ ВРЕМЕННЫЙ ТЕСТОВЫЙ ТАРИФ — УДАЛИТЬ ПОСЛЕ ПРОВЕРКИ ═══
-// Служебный тариф на 20 ₽ (11 ₽ по промокоду), чтобы прогнать оплату
-// настоящими деньгами. Доступ — такой же месячный, как у «Бармена».
-const testPlan: Plan = {
-  id: 'test',
-  title: 'Тестовый',
-  features: ['Полный доступ на 1 месяц', 'Служебный тариф для проверки оплаты'],
-  subscriptions: [{ code: '1m', label: '1 месяц', price: '20 ₽' }],
-  acceptsPromo: true,
-}
-// ═══ /ВРЕМЕННЫЙ ТЕСТОВЫЙ ТАРИФ ═══
 
 // Состояние поля промокода в модалке.
 //   applied    — бот подтвердил код и прислал цены со скидкой
@@ -217,50 +205,6 @@ export function Pricing() {
             Подробнее
           </button>
         </div>
-        {/* ═══ ВРЕМЕННЫЙ ТЕСТОВЫЙ ТАРИФ — УДАЛИТЬ ПОСЛЕ ПРОВЕРКИ ═══ */}
-        <div
-          className="flex flex-col rounded-2xl p-7"
-          style={{
-            background: 'linear-gradient(160deg, rgba(26, 111, 255, 0.08) 0%, rgba(10, 24, 48, 0.5) 100%)',
-            border: '1px dashed rgba(120,170,255,0.35)',
-          }}
-        >
-          <span
-            className="inline-block w-fit rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[1.5px]"
-            style={{ background: 'rgba(120,170,255,0.18)', color: 'var(--text-muted)' }}
-          >
-            🧪 Тест
-          </span>
-          <h3 className="mt-3 text-[26px] font-bold" style={{ color: 'var(--text-primary)' }}>
-            Тестовый
-          </h3>
-          <p className="mt-1 text-[28px] font-extrabold" style={{ color: 'var(--text-primary)' }}>
-            20 ₽
-          </p>
-          <p className="text-[13px]" style={{ color: 'var(--text-muted)' }}>
-            / месяц
-          </p>
-
-          <div className="my-5 h-px w-full" style={{ background: 'var(--border-subtle)' }} />
-
-          <ul
-            className="mb-6 flex-1 space-y-1 text-[14px] leading-loose"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            {testPlan.features.map((f) => (
-              <Bullet key={f}>{f}</Bullet>
-            ))}
-          </ul>
-
-          <button
-            type="button"
-            onClick={() => setActivePlan(testPlan)}
-            className="btn-cta w-full px-6 py-3.5 text-[13px]"
-          >
-            Подробнее
-          </button>
-        </div>
-        {/* ═══ /ВРЕМЕННЫЙ ТЕСТОВЫЙ ТАРИФ ═══ */}
       </div>
 
       {activePlan && <PlanModal plan={activePlan} onClose={() => setActivePlan(null)} />}
