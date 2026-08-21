@@ -13,7 +13,13 @@ type Plan = {
   id: 'enthusiast' | 'bartender'
   title: string
   features: string[]
-  subscriptions: { code: PeriodCode; label: string; price: string; oldPrice?: string }[]
+  // Цены здесь — базовые, без скидки. Со скидкой цену присылает бот в ответ
+  // на проверку промокода (/api/promo/check), чтобы прайс не пришлось держать
+  // в двух местах и он не разъехался с тем, что реально спишет CloudPayments.
+  subscriptions: { code: PeriodCode; label: string; price: string }[]
+  // Действует ли промокод на этот тариф. У «Энтузиаста» промо-цены нет,
+  // поэтому поле ввода ему не показываем.
+  acceptsPromo: boolean
 }
 
 const enthusiast: Plan = {
@@ -26,6 +32,7 @@ const enthusiast: Plan = {
     'Техники приготовления',
   ],
   subscriptions: [{ code: 'forever', label: 'Навсегда', price: '1000 ₽' }],
+  acceptsPromo: false,
 }
 
 const bartender: Plan = {
@@ -39,11 +46,24 @@ const bartender: Plan = {
     'Авторские коктейли',
   ],
   subscriptions: [
-    { code: '1m', label: '1 месяц', price: '599 ₽', oldPrice: '999 ₽' },
-    { code: '3m', label: '3 месяца', price: '1499 ₽', oldPrice: '2499 ₽' },
-    { code: '5m', label: '5 месяцев', price: '2699 ₽', oldPrice: '4499 ₽' },
+    { code: '1m', label: '1 месяц', price: '999 ₽' },
+    { code: '3m', label: '3 месяца', price: '2499 ₽' },
+    { code: '5m', label: '5 месяцев', price: '4499 ₽' },
   ],
+  acceptsPromo: true,
 }
+
+// Состояние поля промокода в модалке.
+//   applied    — бот подтвердил код и прислал цены со скидкой
+//   unverified — бот не ответил (или его адрес не настроен). Код всё равно
+//                уезжает в deep-link: там он и будет проверен по-настоящему,
+//                поэтому отбирать у человека скидку из-за нашей связи нельзя
+type PromoState =
+  | { status: 'idle' }
+  | { status: 'checking' }
+  | { status: 'applied'; code: string; prices: Partial<Record<PeriodCode, string>> }
+  | { status: 'unverified'; code: string }
+  | { status: 'invalid' }
 
 function Bullet({ children }: { children: React.ReactNode }) {
   return (
@@ -137,7 +157,7 @@ export function Pricing() {
             Бармен
           </h3>
           <p className="mt-1 text-[28px] font-extrabold" style={{ color: 'var(--text-primary)' }}>
-            от 599 ₽
+            от 999 ₽
           </p>
           <p className="text-[13px]" style={{ color: 'var(--text-muted)' }}>
             / месяц
@@ -316,7 +336,43 @@ function PlanModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodCode>(
     plan.subscriptions[0].code,
   )
+  const [promoInput, setPromoInput] = useState('')
+  const [promo, setPromo] = useState<PromoState>({ status: 'idle' })
   const modalPanelRef = useRef<HTMLDivElement | null>(null)
+
+  // Код, который поедет в бота. Непроверенный отправляем тоже — решать всё
+  // равно боту, а так человек не теряет скидку из-за недоступности проверки.
+  const promoCode =
+    promo.status === 'applied' || promo.status === 'unverified' ? promo.code : ''
+  const promoPrices = promo.status === 'applied' ? promo.prices : null
+
+  const checkPromo = async () => {
+    const code = promoInput.trim().replace(/^#/, '').toLowerCase()
+    if (!code) return
+    setPromo({ status: 'checking' })
+    try {
+      const res = await fetch('/api/promo/check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, plan: plan.id }),
+      })
+      const data = await res.json()
+      if (data?.ok) {
+        setPromo({ status: 'applied', code: data.code, prices: data.prices ?? {} })
+      } else if (data?.error === 'unverified') {
+        setPromo({ status: 'unverified', code })
+      } else {
+        setPromo({ status: 'invalid' })
+      }
+    } catch {
+      setPromo({ status: 'unverified', code })
+    }
+  }
+
+  const clearPromo = () => {
+    setPromoInput('')
+    setPromo({ status: 'idle' })
+  }
 
   const toggleSection = (index: number) => {
     setExpandedSections((prev) => {
@@ -526,6 +582,8 @@ function PlanModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
               const isBest = s.label === '5 месяцев'
               const isSelected = selectedPeriod === s.code
               const isPickable = plan.subscriptions.length > 1
+              // Цена со скидкой приходит от бота; если её нет — показываем базовую
+              const discounted = promoPrices?.[s.code]
               return (
                 <div
                   key={s.code}
@@ -562,19 +620,98 @@ function PlanModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
                     {isBest && <span className="sub-badge">Выгодно</span>}
                   </span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    {s.oldPrice && (
+                    {discounted && (
                       <span style={{ fontSize: '15px', color: '#5a6a8a', textDecoration: 'line-through' }}>
-                        {s.oldPrice}
+                        {s.price}
                       </span>
                     )}
                     <span className="text-[17px] font-bold" style={{ color: 'var(--text-primary)' }}>
-                      {s.price}
+                      {discounted ?? s.price}
                     </span>
                   </div>
                 </div>
               )
             })}
           </div>
+
+          {/* Промокод. Проверяем через бота — он единственный, кто знает коды
+              и настоящие цены. Поле необязательное и не блокирует оплату. */}
+          {plan.acceptsPromo && (
+            <div className="mt-4">
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <input
+                  type="text"
+                  value={promoInput}
+                  onChange={(e) => {
+                    setPromoInput(e.target.value)
+                    if (promo.status !== 'idle') setPromo({ status: 'idle' })
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault()
+                      checkPromo()
+                    }
+                  }}
+                  placeholder="Промокод"
+                  aria-label="Промокод"
+                  autoComplete="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  maxLength={24}
+                  disabled={promo.status === 'applied'}
+                  style={{
+                    flex: 1,
+                    minWidth: 0,
+                    background: 'var(--bg-card-alt)',
+                    border: '1px solid rgba(120,170,255,0.22)',
+                    borderRadius: '12px',
+                    padding: '13px 16px',
+                    fontSize: '15px',
+                    color: 'var(--text-primary)',
+                    outline: 'none',
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={promo.status === 'applied' ? clearPromo : checkPromo}
+                  disabled={promo.status === 'checking' || (!promoInput.trim() && promo.status !== 'applied')}
+                  style={{
+                    flexShrink: 0,
+                    background: 'var(--bg-card-alt)',
+                    border: '1px solid rgba(120,170,255,0.22)',
+                    borderRadius: '12px',
+                    padding: '13px 18px',
+                    fontSize: '14px',
+                    fontWeight: 600,
+                    color: 'var(--text-primary)',
+                    cursor: 'pointer',
+                    opacity: promo.status === 'checking' || (!promoInput.trim() && promo.status !== 'applied') ? 0.45 : 1,
+                  }}
+                >
+                  {promo.status === 'checking'
+                    ? '…'
+                    : promo.status === 'applied'
+                      ? 'Убрать'
+                      : 'Применить'}
+                </button>
+              </div>
+              {promo.status === 'applied' && (
+                <p className="mt-2 text-[13px]" style={{ color: '#7fe0a8' }}>
+                  ✓ Промокод применён — цены пересчитаны
+                </p>
+              )}
+              {promo.status === 'invalid' && (
+                <p className="mt-2 text-[13px]" style={{ color: '#ff8a8a' }}>
+                  Такого промокода нет или он больше не действует
+                </p>
+              )}
+              {promo.status === 'unverified' && (
+                <p className="mt-2 text-[13px]" style={{ color: 'var(--text-muted)' }}>
+                  Не смогли проверить код прямо сейчас — бот применит его при оплате
+                </p>
+              )}
+            </div>
+          )}
 
           {/* Consent gate — the row toggles the checkbox on click, except when a
               document link is clicked (closest('a') guard lets the link open the
@@ -620,7 +757,7 @@ function PlanModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
             </div>
           ) : agreed ? (
             <a
-              href={`${process.env.NEXT_PUBLIC_BOT_URL || 'https://t.me/barcodepayments_bot'}?start=buy_${plan.id}_${selectedPeriod}`}
+              href={`${process.env.NEXT_PUBLIC_BOT_URL || 'https://t.me/barcodepayments_bot'}?start=buy_${plan.id}_${selectedPeriod}${promoCode ? `_${promoCode}` : ''}`}
               target="_blank"
               rel="noopener noreferrer"
               data-track="pay"
