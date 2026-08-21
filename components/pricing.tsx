@@ -582,7 +582,8 @@ function PlanModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
               const isBest = s.label === '5 месяцев'
               const isSelected = selectedPeriod === s.code
               const isPickable = plan.subscriptions.length > 1
-              // Цена со скидкой приходит от бота; если её нет — показываем базовую
+              // Цена со скидкой приходит от бота; если её нет — показываем базовую.
+              // Скидка разовая: дальше автосписание идёт по базовой цене.
               const discounted = promoPrices?.[s.code]
               return (
                 <div
@@ -697,7 +698,7 @@ function PlanModal({ plan, onClose }: { plan: Plan; onClose: () => void }) {
               </div>
               {promo.status === 'applied' && (
                 <p className="mt-2 text-[13px]" style={{ color: '#7fe0a8' }}>
-                  ✓ Промокод применён — цены пересчитаны
+                  ✓ Промокод применён — скидка на первый платёж
                 </p>
               )}
               {promo.status === 'invalid' && (
