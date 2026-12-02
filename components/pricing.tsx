@@ -46,9 +46,9 @@ const bartender: Plan = {
     'Авторские коктейли',
   ],
   subscriptions: [
-    { code: '1m', label: '1 месяц', price: '999 ₽' },
-    { code: '3m', label: '3 месяца', price: '2499 ₽' },
-    { code: '5m', label: '5 месяцев', price: '4499 ₽' },
+    { code: '1m', label: '1 месяц', price: '499 ₽' },
+    { code: '3m', label: '3 месяца', price: '1199 ₽' },
+    { code: '5m', label: '5 месяцев', price: '2199 ₽' },
   ],
   acceptsPromo: true,
 }
@@ -157,7 +157,7 @@ export function Pricing() {
             Бармен
           </h3>
           <p className="mt-1 text-[28px] font-extrabold" style={{ color: 'var(--text-primary)' }}>
-            от 999 ₽
+            от 499 ₽
           </p>
           <p className="text-[13px]" style={{ color: 'var(--text-muted)' }}>
             / месяц
